@@ -514,9 +514,50 @@ public class MainTeste01 {
                                             break;
 
                                         case 3:
-                                            break;
-
-                                        case 4:
+                                            String studentNameChangeSeminar;
+                                            String studentSeminarTitleChange;
+                                            Aluno studentChangeSeminar = null;
+                                            Seminarios studentSeminarChange = null;
+                                            boolean possibleStudentChangeSeminar = false;
+                                            boolean possibleSeminarChange = false;
+                                            System.out.println("Digite o nome do aluno que deseja atualizar o Seminário:");
+                                            studentNameChangeSeminar = input.nextLine();
+                                            System.out.println("Digite o título do novo Seminário que será vinculado ao Aluno:");
+                                            studentSeminarTitleChange = input.nextLine();
+                                            for(Aluno std : students){
+                                                if(std.getName().equalsIgnoreCase(studentNameChangeSeminar)){
+                                                    studentChangeSeminar = std;
+                                                    possibleStudentChangeSeminar = true;
+                                                    break;
+                                                }
+                                            }
+                                            for(Seminarios s : seminars){
+                                                if(s.getTitle().equalsIgnoreCase(studentSeminarTitleChange)){
+                                                    studentSeminarChange = s;
+                                                    possibleSeminarChange = true;
+                                                    break;
+                                                }
+                                            }
+                                            if(!possibleStudentChangeSeminar){
+                                                System.out.println("Aluno com o nome informado não encontrado no sistema, verifique e tente novamente");
+                                                System.out.println("Aperte a tecla enter para continuar...");
+                                                input.nextLine();
+                                                break;
+                                            }
+                                            if(!possibleSeminarChange){
+                                                System.out.println("Seminário com o nome informado não encontrado no sistema, verifique e tente novamente");
+                                                System.out.println("Aperte a tecla enter para continuar...");
+                                                input.nextLine();
+                                                break;
+                                            }
+                                            if(studentChangeSeminar.getSeminar() != null){
+                                                studentChangeSeminar.getSeminar().getStudents().remove(studentChangeSeminar);
+                                            }
+                                            studentChangeSeminar.setSeminar(studentSeminarChange);
+                                            studentSeminarChange.setStudents(studentChangeSeminar);
+                                            System.out.println("Seminário atualizado com sucesso!");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
                                             break;
 
                                         case 0:
