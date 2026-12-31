@@ -742,16 +742,84 @@ public class MainTeste01 {
                                             break;
 
                                         case 0:
+                                            System.out.println("Voltando para a tela inicial...");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
                                             break;
 
                                         default:
+                                            System.out.println("A opção informada não corresponde a nenhuma funcionalidade do Menu, verifique e tente novamente");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
                                             break;
                                     }
                                 }
                                 break;
 
                             case 3:
+                                if(locals == null || locals.isEmpty()){
+                                    System.out.println("Não há nenhum Local cadastrado no sistema, verifique e tente novamente");
+                                    System.out.println("Aperte a tecla enter para continuar...");
+                                    input.nextLine();
+                                    break;
+                                }
+                                System.out.println("Informe o endereço do Local que deseja atualizar:");
+                                String localAddressName = input.nextLine();
+                                Local localUpdate = null;
+                                int internalOptionLocal = 67;
+                                for(Local l : locals){
+                                    if(localAddressName.equalsIgnoreCase(l.getAddress())){
+                                        localUpdate = l;
+                                        break;
+                                    }
+                                }
+                                if(localUpdate == null){
+                                    System.out.println("Não foi possível encontar um Local com o endereço informado, verifique e tente novamente");
+                                    System.out.println("Aperte a tecla enter para continuar...");
+                                    input.nextLine();
+                                    break;
+                                }
+                                while(internalOptionLocal != 0){
+                                    System.out.println("Escolha o que voccê deseja fazer com o Local selecionado previamente:");
+                                    System.out.println("1 - Alterar o endereço do Local");
+                                    System.out.println("2 - Escolher outro Local para atualizar");
+                                    System.out.println("0 - Voltar para a tela inicial");
+                                    internalOptionLocal = input.nextInt();
+                                    input.nextLine();
 
+                                    switch(internalOptionLocal){
+                                        case 1:
+                                            System.out.println("Informe o novo endereço do Local:");
+                                            String newAddressName = input.nextLine();
+                                            boolean duplicatedAddressName = false;
+                                            for(Local l : locals){
+                                                if(l != localUpdate && l.getAddress() != null && newAddressName.equalsIgnoreCase(l.getAddress())){
+                                                    duplicatedAddressName = true;
+                                                    System.out.println("Já existe um local com esse endereço no sistema, verifique e tente novamente");
+                                                    System.out.println("Aperte a tecla enter para continuar...");
+                                                    input.nextLine();
+                                                    break;
+                                                }
+                                            }
+                                            if(duplicatedAddressName){
+                                               break;
+                                            }
+                                            localUpdate.setAddress(newAddressName);
+                                            System.out.println("Endereço do Local, atualizado com sucesso!");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
+                                            break;
+
+                                        case 2:
+                                            break;
+
+                                        case 0:
+                                            break;
+
+                                        default:
+                                            break;
+                                    }
+                                }
                                 break;
 
                             case 4:
