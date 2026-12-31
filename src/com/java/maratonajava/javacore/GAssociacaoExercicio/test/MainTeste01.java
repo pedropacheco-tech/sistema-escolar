@@ -639,6 +639,84 @@ public class MainTeste01 {
                                             break;
 
                                         case 3:
+                                            int addOrRemoveOption = 67;
+                                            while(addOrRemoveOption != 0){
+                                                System.out.println("Escolha o que deseja fazer:");
+                                                System.out.println("1 - Adicionar mais um seminário para o professor");
+                                                System.out.println("2 - Remover um seminário do professor");
+                                                System.out.println("0 - Voltar para a tela inicial");
+                                                addOrRemoveOption = input.nextInt();
+                                                input.nextLine();
+
+                                                switch(addOrRemoveOption){
+                                                    case 1:
+                                                        System.out.println("Informe o título do seminário que deseja adicionar à lista de seminários do Professor:");
+                                                        String seminarAdd = input.nextLine();
+                                                        boolean seminarExist = false;
+                                                        Seminarios seminarAddObject = null;
+                                                        for(Seminarios s : seminars){
+                                                            if(seminarAdd.equalsIgnoreCase(s.getTitle())){
+                                                                seminarExist = true;
+                                                                seminarAddObject = s;
+                                                                break;
+                                                            }
+                                                        }
+                                                        if(!seminarExist){
+                                                            System.out.println("Não foi possível encontrar nenhum seminário com o título informado, verifique e tente novamente");
+                                                            System.out.println("Aperte a tecla enter para continuar...");
+                                                            input.nextLine();
+                                                            break;
+                                                        }
+                                                        professorUpdate.setSeminars(seminarAddObject);
+                                                        System.out.println("Seminário adicionado à lista de seminários do Professor com sucesso!");
+                                                        System.out.println("Aperte a tecla enter para continuar...");
+                                                        input.nextLine();
+                                                        break;
+
+                                                    case 2:
+                                                        if(professorUpdate.getSeminars() == null || professorUpdate.getSeminars().isEmpty()){
+                                                            System.out.println("O professor informado não possui nenhum seminário cadastrado à sua lista para realizar a remoção, verifique e tente novamente");
+                                                            System.out.println("Aperte a tecla enter para continuar...");
+                                                            input.nextLine();
+                                                            break;
+                                                        }
+                                                        System.out.println("Informe o título do seminário que deseja remover a lista de seminários do Professor");
+                                                        String seminarNameRemove = input.nextLine();
+                                                        boolean seminarRemoveExist = false;
+                                                        Seminarios  seminarRemoveObject = null;
+                                                        for(Seminarios s : professorUpdate.getSeminars()){
+                                                            if(seminarNameRemove.equalsIgnoreCase(s.getTitle())){
+                                                                seminarRemoveExist = true;
+                                                                seminarRemoveObject = s;
+                                                                break;
+                                                            }
+                                                        }
+                                                        if(!seminarRemoveExist){
+                                                            System.out.println("Não foi possível encontrar o seminário com o título informado na lista de seminários do professor, verifique e tente novamente");
+                                                            System.out.println("Aperte a tecla enter para continuar...");
+                                                            input.nextLine();
+                                                            break;
+                                                        }
+                                                        professorUpdate.getSeminars().remove(seminarRemoveObject);
+                                                        seminarRemoveObject.setProfessor(null);
+                                                        System.out.println("Seminário removido da lista de seminários do Professor com sucesso!");
+                                                        System.out.println("Aperte a tecla enter para continuar...");
+                                                        input.nextLine();
+                                                        break;
+
+                                                    case 0:
+                                                        System.out.println("Voltando para a tela inicial...");
+                                                        System.out.println("Aperte a tecla enter para continuar....");
+                                                        input.nextLine();
+                                                        break;
+
+                                                    default:
+                                                        System.out.println("A opção informada não corresponde a nenhuma funcionalidade desse Menu, verifique e tente novamente");
+                                                        System.out.println("Aperte a telca enter para continuar...");
+                                                        input.nextLine();
+                                                        break;
+                                                }
+                                            }
                                             break;
 
                                         case 4:
