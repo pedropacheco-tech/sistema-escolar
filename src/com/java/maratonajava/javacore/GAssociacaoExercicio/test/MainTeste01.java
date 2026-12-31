@@ -571,7 +571,81 @@ public class MainTeste01 {
                                 break;
 
                             case 2:
+                                int internalOptionProfessor = 67;
+                                String professorNameUpdate;
+                                Professor professorUpdate = null;
+                                boolean possibleProfessorUpdate = false;
+                                boolean duplicatedNameProfessor = false;
+                                if(professors == null || professors.isEmpty()){
+                                    System.out.println("Ainda não há nenhum professor cadastrado no sistema, cadastre pelo menos um professor antes de utilizar essa funcionalidade. Após isso, verifique e tente novamente");
+                                    System.out.println("Aperte a tecla enter para continuar...");
+                                    input.nextLine();
+                                    break;
+                                }
+                                System.out.println("Digite o nome do Professor que você deseja atualizar:");
+                                professorNameUpdate = input.nextLine();
+                                for(Professor prof : professors){
+                                    if(professorNameUpdate.equalsIgnoreCase(prof.getName())){
+                                        professorUpdate = prof;
+                                        possibleProfessorUpdate = true;
+                                        break;
+                                    }
+                                }
+                                if(!possibleProfessorUpdate){
+                                    System.out.println("Não foi possível encontrar nenhum professor com o nome informado, verifique e tente novamente");
+                                    System.out.println("Aperte a tecla enter para continuar...");
+                                    input.nextLine();
+                                    break;
+                                }
+                                while(internalOptionProfessor != 0){
+                                    System.out.println("Escolha qual atributo do Professor deseja atualizar:");
+                                    System.out.println("1 - Atualizar o nome do Professor");
+                                    System.out.println("2 - Atualizar a especialidade do Professor");
+                                    System.out.println("3 - Atualizar o Seminário do Professor (Adicionar ou Remover Seminário de sua lista)");
+                                    System.out.println("4 - Escolher outro Professor para atualização dos atributos");
+                                    System.out.println("0 - Voltar para a tela inicial");
+                                    internalOptionProfessor = input.nextInt();
+                                    input.nextLine();
 
+                                    switch(internalOptionProfessor){
+                                        case 1:
+                                            duplicatedNameProfessor = false;
+                                            System.out.println("Digite o novo nome do Professor");
+                                            String newProfessorName = input.nextLine();
+                                            for(Professor prof : professors){
+                                                if(newProfessorName.equalsIgnoreCase(prof.getName())){
+                                                    duplicatedNameProfessor = true;
+                                                    System.out.println("Já existe um professor registrado com esse nome no Sistema, verifique e tente novamente");
+                                                    System.out.println("Aperte a tecla enter para continuar...");
+                                                    input.nextLine();
+                                                    break;
+                                                }
+                                            }
+                                            if(duplicatedNameProfessor){
+                                                break;
+                                            }
+                                            professorUpdate.setName(newProfessorName);
+                                            System.out.println("Nome do professor atualizado com sucesso!");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
+                                            break;
+
+                                        case 2:
+                                            break;
+
+                                        case 3:
+                                            break;
+
+                                        case 4:
+                                            break;
+
+                                        case 0:
+                                            break;
+
+                                        default:
+                                            break;
+                                    }
+                                }
                                 break;
 
                             case 3:
