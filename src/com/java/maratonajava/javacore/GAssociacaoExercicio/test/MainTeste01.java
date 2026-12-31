@@ -631,6 +631,11 @@ public class MainTeste01 {
                                             break;
 
                                         case 2:
+                                            System.out.println("Digite a nova especialidade do professor:");
+                                            professorUpdate.setSpeciality(input.nextLine());
+                                            System.out.println("Especialidade do Professor atualizada com sucesso!");
+                                            System.out.println("Aperte a tecla enter para continuar...");
+                                            input.nextLine();
                                             break;
 
                                         case 3:
