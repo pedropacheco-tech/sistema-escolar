@@ -720,6 +720,25 @@ public class MainTeste01 {
                                             break;
 
                                         case 4:
+                                            System.out.println("Informe o nome do professor que você deseja atualizar as informações:");
+                                            String newProfessorUpdateName = input.nextLine();
+                                            boolean professorExist = false;
+                                            for(Professor prof : professors){
+                                                if(newProfessorUpdateName.equalsIgnoreCase(prof.getName())){
+                                                    professorExist = true;
+                                                    professorUpdate =  prof;
+                                                    System.out.println("Novo professor selecionado e pronto para ser atualizado!");
+                                                    System.out.println("Aperte a tecla enter para continuar...");
+                                                    input.nextLine();
+                                                    break;
+                                                }
+                                            }
+                                            if(!professorExist){
+                                                System.out.println("Não foi possível encontrar o professor com o nome informado. Por enquanto, o professor anterior permanece selecionado, verifique e tente novamente");
+                                                System.out.println("Aperte a tecla enter para continuar...");
+                                                input.nextLine();
+                                                break;
+                                            }
                                             break;
 
                                         case 0:
